@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Actividad 3.4</title>
+    <script>
+        // Validación de Formulario (Actividad 1)
+        function ValidarFormulario() {
+          let x = document.forms["frmFormulario"]["txtNombre"].value;
+          if (x == "") {
+            alert("Debes capturar el nombre");
+          } else {
+            alert("¡Nombre capturado correctamente!");
+          }
+        }
+
+        // Credencial (Actividad 2)
+        function mostrarCredencial() {
+            var nombre = document.getElementById('nombre').value;
+            var control = document.getElementById('control').value;
+            var especialidad = document.getElementById('especialidad').value;
+            var turno = document.getElementById('turno').value;
+
+            document.getElementById('resNombre').innerText = nombre;
+            document.getElementById('resControl').innerText = control;
+            document.getElementById('resEspecialidad').innerText = especialidad;
+            document.getElementById('resTurno').innerText = turno;
+        }
+
+        // Triángulo (Actividad 3)
+        function calcularAreaAlerta() {
+            var base = parseFloat(document.getElementById('base').value);
+            var altura = parseFloat(document.getElementById('altura').value);
+            var area = (base * altura) / 2;
+            
+            alert("El área del triángulo es: " + area);
+        }
+
+        // Promedio Final por Parciales (Actividad 4)
+        function calcularPromedioFinal() {
+            // Parcial 1
+            var ex1 = parseFloat(document.getElementById('ex1').value);
+            var tr1 = parseFloat(document.getElementById('tr1').value);
+            var as1 = parseFloat(document.getElementById('as1').value);
+            var p1 = (ex1 * 0.50) + (tr1 * 0.40) + (as1 * 0.10);
+
+            // Parcial 2
+            var ex2 = parseFloat(document.getElementById('ex2').value);
+            var tr2 = parseFloat(document.getElementById('tr2').value);
+            var as2 = parseFloat(document.getElementById('as2').value);
+            var p2 = (ex2 * 0.50) + (tr2 * 0.40) + (as2 * 0.10);
+
+            // Parcial 3
+            var ex3 = parseFloat(document.getElementById('ex3').value);
+            var tr3 = parseFloat(document.getElementById('tr3').value);
+            var as3 = parseFloat(document.getElementById('as3').value);
+            var p3 = (ex3 * 0.50) + (tr3 * 0.40) + (as3 * 0.10);
+
+            // Promedio final de los 3 parciales
+            var promedioFinal = (p1 + p2 + p3) / 3;
+
+            document.getElementById('resultadoPromedio').innerText = promedioFinal.toFixed(2);
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Actividad 3.4 🦄</h1>
+
+    <!-- ACTIVIDAD 1 (INPUT del nombre) -->
+    <h2>Actividad 1: Validación de formularios</h2>
+    <form name="frmFormulario">
+        Name: <input type="text" name="txtNombre">
+        <input type="button" value="Validar" onClick="ValidarFormulario()">
+    </form>
+
+
+    <!-- ACTIVIDAD 2 (INPUTS de la credencial) -->
+    <h2>Actividad 2: Datos de Credencial CETis</h2>
+    <label>Nombre: </label><br>
+    <input type="text" id="nombre"><br><br>
+    
+    <label>Número de Control: </label><br>
+    <input type="text" id="control"><br><br>
+
+    <label>Especialidad: </label><br>
+    <input type="text" id="especialidad"><br><br>
+
+    <label>Turno (Matutino / Vespertino): </label><br>
+    <input type="text" id="turno"><br><br>
+    
+    <button onclick="mostrarCredencial()">Generar Credencial</button>
+
+    <h3>Datos de la Credencial:</h3>
+    <p><strong>Nombre:</strong> <span id="resNombre">-</span></p>
+    <p><strong>No. Control:</strong> <span id="resControl">-</span></p>
+    <p><strong>Especialidad:</strong> <span id="resEspecialidad">-</span></p>
+    <p><strong>Turno:</strong> <span id="resTurno">-</span></p>
+
+
+
+    <!-- ACTIVIDAD 3 (INPUT de las medidas del triangulo)-->
+    <h2>Actividad 3: Calcular Área de Triángulo</h2>
+    <label>Base: </label>
+    <input type="number" id="base"><br><br>
+    
+    <label>Altura: </label>
+    <input type="number" id="altura"><br><br>
+    
+    <button onclick="calcularAreaAlerta()">Calcular y Mostrar Alerta</button>
+
+
+    <!-- ACTIVIDAD 4 (Captura de calificaciones) -->
+    <h2>Actividad 4: Promedio Final</h2>
+
+    <h3>Parcial 1</h3>
+    <label>Examen: </label><input type="number" id="ex1"><br>
+    <label>Trabajos: </label><input type="number" id="tr1"><br>
+    <label>Asistencias: </label><input type="number" id="as1"><br><br>
+
+    <h3>Parcial 2</h3>
+    <label>Examen: </label><input type="number" id="ex2"><br>
+    <label>Trabajos: </label><input type="number" id="tr2"><br>
+    <label>Asistencias: </label><input type="number" id="as2"><br><br>
+
+    <h3>Parcial 3</h3>
+    <label>Examen: </label><input type="number" id="ex3"><br>
+    <label>Trabajos: </label><input type="number" id="tr3"><br>
+    <label>Asistencias: </label><input type="number" id="as3"><br><br>
+    
+    <button onclick="calcularPromedioFinal()">Calcular Promedio Final</button>
+
+    <h3>Promedio Final: <span id="resultadoPromedio">0</span></h3>
+
+</body>
+</html>
